@@ -3,8 +3,8 @@ services:
     build: ./docker/openjml
     platform: linux/amd64
     volumes:
-      - ./pom.xml:/workspace/pom.xml:ro
-      - ./src/main/java:/workspace/src/main/java:ro
+      - ./pom.xml:/workspace/pom.xml:ro,z
+      - ./src/main/java:/workspace/src/main/java:ro,z
       - openjml-work:/workspace/target
       - maven-cache:/root/.m2
 
