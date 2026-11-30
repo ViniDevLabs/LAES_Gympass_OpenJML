@@ -3,15 +3,12 @@ package com.gympass.model;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-import lombok.Data;
-
-@Data
 public class CheckIn {
-  private String id;
-  private LocalDateTime criadoEm;
+  private final String id;
+  private final LocalDateTime criadoEm;
   private LocalDateTime validadoEm;
-  private String usuarioId;
-  private String academiaId;
+  private final String usuarioId;
+  private final String academiaId;
 
   public CheckIn(String usuarioId, String academiaId) {
     this.id = UUID.randomUUID().toString();
@@ -33,5 +30,31 @@ public class CheckIn {
     this.criadoEm = criadoEm;
     this.usuarioId = usuarioId;
     this.academiaId = academiaId;
+  }
+
+  public String getId() {
+    return id;
+  }
+
+  public LocalDateTime getCriadoEm() {
+    return criadoEm;
+  }
+
+  public void setValidadoEm(LocalDateTime validadoEm) {
+    this.validadoEm = validadoEm;
+  }
+
+  public String getUsuarioId() {
+    return usuarioId;
+  }
+
+  public String getAcademiaId() {
+    return academiaId;
+  }
+
+  @Override
+  public String toString() {
+    return "CheckIn(id=" + id + ", criadoEm=" + criadoEm + ", validadoEm=" + validadoEm + ", usuarioId="
+        + usuarioId + ", academiaId=" + academiaId + ")";
   }
 }
