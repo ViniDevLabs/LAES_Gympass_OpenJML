@@ -23,3 +23,20 @@ Projeto para um aplicativo estilo gympass, implementado em Java. Baseado na impl
 # RNFs (Requisitos não-funcionais)
 
 - [x] A senha do usuário precisa estar criptografada;
+
+## Verificação estática
+
+Com o Docker Desktop aberto, execute na raiz do projeto:
+
+```bash
+docker compose build
+docker compose run --rm openjml
+```
+
+Para verificar apenas uma classe:
+
+```bash
+docker compose run --rm openjml utils/Coordenada.java
+```
+
+O container executa o OpenJML e é removido ao terminar.
