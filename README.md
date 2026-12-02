@@ -33,10 +33,14 @@ docker compose build
 docker compose run --rm openjml
 ```
 
-Para verificar apenas uma classe:
+Para verificar apenas algumas classes ou pastas (caminhos relativos a `src/main/java/com/gympass/`; pastas incluem as subpastas):
 
 ```bash
 docker compose run --rm openjml utils/Coordenada.java
+docker compose run --rm openjml usecases/exceptions
+docker compose run --rm openjml utils/Coordenada.java repositories
 ```
+
+O OpenJML também verifica as classes do projeto usadas pelos arquivos informados.
 
 O container executa o OpenJML e é removido ao terminar.

@@ -5,6 +5,7 @@ services:
     volumes:
       - ./pom.xml:/workspace/pom.xml:ro,z
       - ./src/main/java:/workspace/src/main/java:ro,z
+      - ./specs:/workspace/specs:ro,z
       - openjml-work:/workspace/target
       - maven-cache:/root/.m2
 
