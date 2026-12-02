@@ -1,0 +1,20 @@
+package java.time;
+
+// Especificação externa baseada na API Java:
+// https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDateTime.html
+public final class LocalDateTime implements java.time.temporal.Temporal,
+    java.time.temporal.TemporalAdjuster,
+    java.time.chrono.ChronoLocalDateTime<LocalDate>, java.io.Serializable {
+
+  /*@ public normal_behavior
+    @ assignable \everything;
+    @ ensures \result != null;
+    @*/
+  public static LocalDateTime now();
+
+  /*@ also public normal_behavior
+    @ ensures \result != null;
+    @*/
+  //@ pure
+  public String toString();
+}

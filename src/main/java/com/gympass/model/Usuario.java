@@ -6,65 +6,133 @@ import java.util.UUID;
 import com.gympass.enums.FuncaoEnum;
 
 public class Usuario {
-  private String id;
-  private String nome;
-  private String email;
-  private String senhaHash;
-  private FuncaoEnum funcao;
-  private LocalDateTime criadoEm;
+  private /*@ spec_public nullable @*/ String id; //@ in modelString;
+  private /*@ spec_public nullable @*/ String nome; //@ in modelString;
+  private /*@ spec_public nullable @*/ String email; //@ in modelString;
+  private /*@ spec_public nullable @*/ String senhaHash; //@ in modelString;
+  private /*@ spec_public nullable @*/ FuncaoEnum funcao; //@ in modelString;
+  private /*@ spec_public nullable @*/ LocalDateTime criadoEm; //@ in modelString;
 
+  /*@ public represents modelString =
+    @   "Usuario(id=".chars + (id == null ? "null".chars : id.chars)
+    @   + ", nome=".chars + (nome == null ? "null".chars : nome.chars)
+    @   + ", email=".chars + (email == null ? "null".chars : email.chars)
+    @   + ", senhaHash=".chars + (senhaHash == null ? "null".chars : senhaHash.chars)
+    @   + ", funcao=".chars + (funcao == null ? "null".chars : funcao.name.chars)
+    @   + ", criadoEm=".chars + (criadoEm == null ? "null".chars : criadoEm.modelString)
+    @   + ")".chars;
+    @*/
+
+  /*@ public normal_behavior
+    @ ensures id == null && nome == null && email == null;
+    @ ensures senhaHash == null && funcao == null && criadoEm == null;
+    @*/
+  //@ pure
   public Usuario() {
   }
 
+  /*@ public normal_behavior
+    @ requires nome != null && email != null && senhaHash != null;
+    @ ensures id != null && criadoEm != null;
+    @ ensures this.nome == nome && this.email == email;
+    @ ensures this.senhaHash == senhaHash;
+    @ ensures funcao == FuncaoEnum.MEMBRO;
+    @*/
   public Usuario(String nome, String email, String senhaHash) {
-    this.id = UUID.randomUUID().toString();
+    String novoId = UUID.randomUUID().toString();
+    LocalDateTime dataCriacao = LocalDateTime.now();
+    this.id = novoId;
     this.nome = nome;
     this.email = email;
     this.senhaHash = senhaHash;
     this.funcao = FuncaoEnum.MEMBRO;
-    this.criadoEm = LocalDateTime.now();
+    this.criadoEm = dataCriacao;
   }
 
+  /*@ public normal_behavior
+    @ requires nome != null && email != null && senhaHash != null;
+    @ requires funcao != null;
+    @ ensures id != null && criadoEm != null;
+    @ ensures this.nome == nome && this.email == email;
+    @ ensures this.senhaHash == senhaHash && this.funcao == funcao;
+    @*/
   public Usuario(String nome, String email, String senhaHash, FuncaoEnum funcao) {
-    this.id = UUID.randomUUID().toString();
+    String novoId = UUID.randomUUID().toString();
+    LocalDateTime dataCriacao = LocalDateTime.now();
+    this.id = novoId;
     this.nome = nome;
     this.email = email;
     this.senhaHash = senhaHash;
     this.funcao = funcao;
-    this.criadoEm = LocalDateTime.now();
+    this.criadoEm = dataCriacao;
   }
 
-  public String getId() {
+  /*@ public normal_behavior
+    @ ensures \result == id;
+    @*/
+  //@ pure
+  public /*@ nullable @*/ String getId() {
     return id;
   }
 
-  public void setId(String id) {
+  /*@ public normal_behavior
+    @ assignable this.id;
+    @ ensures this.id == id;
+    @*/
+  public void setId(/*@ nullable @*/ String id) {
     this.id = id;
   }
 
-  public String getNome() {
+  /*@ public normal_behavior
+    @ ensures \result == nome;
+    @*/
+  //@ pure
+  public /*@ nullable @*/ String getNome() {
     return nome;
   }
 
-  public String getEmail() {
+  /*@ public normal_behavior
+    @ ensures \result == email;
+    @*/
+  //@ pure
+  public /*@ nullable @*/ String getEmail() {
     return email;
   }
 
-  public void setEmail(String email) {
+  /*@ public normal_behavior
+    @ assignable this.email;
+    @ ensures this.email == email;
+    @ ensures id == \old(id);
+    @*/
+  public void setEmail(/*@ nullable @*/ String email) {
     this.email = email;
   }
 
-  public String getSenhaHash() {
+  /*@ public normal_behavior
+    @ ensures \result == senhaHash;
+    @*/
+  //@ pure
+  public /*@ nullable @*/ String getSenhaHash() {
     return senhaHash;
   }
 
-  public void setSenhaHash(String senhaHash) {
+  /*@ public normal_behavior
+    @ assignable this.senhaHash;
+    @ ensures this.senhaHash == senhaHash;
+    @*/
+  public void setSenhaHash(/*@ nullable @*/ String senhaHash) {
     this.senhaHash = senhaHash;
   }
 
+  /*@ also public normal_behavior
+    @ ensures \result != null;
+    @*/
+  //@ pure
   @Override
   public String toString() {
+    String funcaoTexto = funcao == null ? "null" : funcao.name();
+    String criadoEmTexto = criadoEm == null ? "null" : criadoEm.toString();
     return "Usuario(id=" + id + ", nome=" + nome + ", email=" + email + ", senhaHash=" + senhaHash
-        + ", funcao=" + funcao + ", criadoEm=" + criadoEm + ")";
+        + ", funcao=" + funcaoTexto + ", criadoEm=" + criadoEmTexto + ")";
   }
 }
