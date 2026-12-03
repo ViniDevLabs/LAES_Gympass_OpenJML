@@ -2,9 +2,20 @@ package com.gympass.utils;
 
 public final class CoordenadasUtil {
 
+  /*@ private normal_behavior
+    @*/
+  //@ pure
   private CoordenadasUtil() {
   }
 
+  /*@ public normal_behavior
+    @ requires de != null && para != null;
+    @ ensures (de.getLatitude() == para.getLatitude()
+    @     && de.getLongitude() == para.getLongitude()) ==> \result == 0;
+    @ ensures \result >= 0;
+    @*/
+  //@ pure
+  //@ @org.jmlspecs.annotation.Options({"--prover=cvc5"})
   public static double getDistanciaEntreCoordenadas(Coordenada de, Coordenada para) {
     if (de.getLatitude() == para.getLatitude() && de.getLongitude() == para.getLongitude()) {
       return 0;
@@ -22,8 +33,13 @@ public final class CoordenadasUtil {
     if (distancia > 1) {
       distancia = 1;
     }
+    if (distancia < -1) {
+      distancia = -1;
+    }
 
+    //@ assert -1 <= distancia && distancia <= 1;
     distancia = Math.acos(distancia);
+    //@ assert 0 <= distancia && distancia <= Math.PI;
     distancia = (distancia * 180) / Math.PI;
     distancia = distancia * 60 * 1.1515;
     distancia = distancia * 1.609344;
