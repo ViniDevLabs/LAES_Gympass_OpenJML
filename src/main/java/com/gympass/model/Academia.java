@@ -54,7 +54,7 @@ public class Academia {
   /*@ public normal_behavior
     @ ensures \result == id;
     @*/
-  //@ pure
+  //@ spec_pure
   public String getId() {
     return id;
   }
@@ -71,7 +71,7 @@ public class Academia {
   /*@ public normal_behavior
     @ ensures \result == nome;
     @*/
-  //@ pure
+  //@ spec_pure
   public String getNome() {
     return nome;
   }
