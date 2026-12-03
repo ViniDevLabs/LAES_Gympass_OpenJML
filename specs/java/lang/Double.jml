@@ -1,0 +1,48 @@
+package java.lang;
+
+// Contratos externos baseados na API Java:
+// https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html
+public final class Double extends Number implements Comparable<Double> {
+
+  /*@ public normal_behavior
+    @ ensures \result != null;
+    @*/
+  //@ spec_pure helper
+  public static String toString(double valor);
+
+  /*@ public normal_behavior
+    @ ensures \result == (valor != valor);
+    @*/
+  //@ no_state helper
+  public static boolean isNaN(double valor);
+
+  /*@ public normal_behavior
+    @ ensures \result == (valor == POSITIVE_INFINITY || valor == NEGATIVE_INFINITY);
+    @*/
+  //@ no_state helper
+  public static boolean isInfinite(double valor);
+
+  /*@ public normal_behavior
+    @ ensures \result == (!isNaN(valor) && !isInfinite(valor));
+    @*/
+  //@ no_state helper
+  public static boolean isFinite(double valor);
+
+  /*@ public normal_behavior
+    @*/
+  //@ no_state
+  public static int compare(double primeiro, double segundo);
+
+  /*@ public static model no_state helper boolean isNegativeZero(double valor) {
+    @   return Double.compare(valor, -0.0) == 0;
+    @ }
+    @ public static model no_state helper boolean isPositiveZero(double valor) {
+    @   return Double.compare(valor, +0.0) == 0;
+    @ }
+    @*/
+
+  /*@ public normal_behavior
+    @ ensures \result == (Double.compare(primeiro, segundo) == 0);
+    @ public static model no_state helper boolean identical(double primeiro, double segundo);
+    @*/
+}
