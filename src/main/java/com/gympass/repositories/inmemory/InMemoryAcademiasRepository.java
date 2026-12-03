@@ -14,9 +14,16 @@ public class InMemoryAcademiasRepository implements AcademiasRepository {
 
   //@ public invariant quantidade == academias.size();
 
-  //@ public invariant (\forall int k; 0 <= k < academias.size(); academias.values[k] != null);
+  //@ public invariant (\forall int k; 0 <= k < academias.size(); academias.get(k) != null);
 
   //@ public initially quantidade == 0;
+
+  //@ public constraint \old(academias.size()) <= academias.size();
+
+  /*@ public constraint
+    @   (\forall int i; 0 <= i < \old(academias.size());
+    @     academias.get(i) == \old(academias.get(i)));
+    @*/
 
   /*@ public normal_behavior
     @*/
@@ -29,6 +36,8 @@ public class InMemoryAcademiasRepository implements AcademiasRepository {
   /*@ also private normal_behavior
     @ ensures \result.isPresent() <==>
     @     (\exists int k; 0 <= k < academias.size(); academias.get(k).getId().equals(id));
+    @ ensures \result.isPresent() ==>
+    @     (\exists int k; 0 <= k < academias.size(); academias.get(k) == \result.get());
     @*/
   @Override
   public Optional<Academia> findById(String id) {
@@ -44,12 +53,18 @@ public class InMemoryAcademiasRepository implements AcademiasRepository {
     return Optional.empty();
   }
 
+  /*@ also private normal_behavior
+    @ ensures (\forall int j; 0 <= j < \result.size();
+    @     (\exists int k; 0 <= k < academias.size(); \result.values[j] == academias.values[k]));
+    @*/
   @Override
   public List<Academia> findManyNearby(Coordenada coordenada) {
     List<Academia> proximas = new ArrayList<>();
     //@ maintaining 0 <= i <= academias.size();
     //@ maintaining proximas.size() <= i;
-    //@ loop_assigns i, proximas.values;
+    //@ maintaining (\forall int j; 0 <= j < proximas.size();
+    //@     (\exists int k; 0 <= k < i; proximas.values[j] == academias.values[k]));
+    //@ loop_writes i, proximas.values;
     //@ decreases academias.size() - i;
     for (int i = 0; i < academias.size(); i++) {
       Academia academia = academias.get(i);
@@ -62,12 +77,18 @@ public class InMemoryAcademiasRepository implements AcademiasRepository {
     return proximas;
   }
 
+  /*@ also private normal_behavior
+    @ ensures (\forall int j; 0 <= j < \result.size();
+    @     (\exists int k; 0 <= k < academias.size(); \result.values[j] == academias.values[k]));
+    @*/
   @Override
   public List<Academia> searchMany(String query) {
     List<Academia> encontradas = new ArrayList<>();
     //@ maintaining 0 <= i <= academias.size();
     //@ maintaining encontradas.size() <= i;
-    //@ loop_assigns i, encontradas.values;
+    //@ maintaining (\forall int j; 0 <= j < encontradas.size();
+    //@     (\exists int k; 0 <= k < i; encontradas.values[j] == academias.values[k]));
+    //@ loop_writes i, encontradas.values;
     //@ decreases academias.size() - i;
     for (int i = 0; i < academias.size(); i++) {
       Academia academia = academias.get(i);
@@ -78,6 +99,13 @@ public class InMemoryAcademiasRepository implements AcademiasRepository {
     return encontradas;
   }
 
+  /*@ also public normal_behavior
+    @ requires quantidade < Integer.MAX_VALUE;
+    @ ensures academias.size() == \old(academias.size()) + 1;
+    @ ensures academias.get(academias.size() - 1) == academia;
+    @ ensures (\forall int i; 0 <= i < \old(academias.size());
+    @     academias.get(i) == \old(academias.get(i)));
+    @*/
   @Override
   public Academia create(Academia academia) {
     academias.add(academia);
