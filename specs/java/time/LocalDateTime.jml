@@ -15,6 +15,12 @@ public final class LocalDateTime implements java.time.temporal.Temporal,
   /*@ also public normal_behavior
     @ ensures \result != null;
     @*/
+  //@ spec_pure
+  public LocalDate toLocalDate();
+
+  /*@ also public normal_behavior
+    @ ensures \result != null;
+    @*/
   //@ pure
   public String toString();
 }
