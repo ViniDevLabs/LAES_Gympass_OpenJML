@@ -24,6 +24,7 @@ public class Academia {
   //@ public invariant -180 <= longitude && longitude <= 180;
 
   /*@ public normal_behavior
+    @ assignable UUID.estadoAleatorio;
     @ ensures id != null && nome.equals("");
     @ ensures descricao == null && telefone == null;
     @ ensures latitude == 0.0 && longitude == 0.0;
@@ -36,6 +37,7 @@ public class Academia {
     @ requires nome != null;
     @ requires -90 <= latitude && latitude <= 90;
     @ requires -180 <= longitude && longitude <= 180;
+    @ assignable UUID.estadoAleatorio;
     @ ensures id != null;
     @ ensures this.nome == nome;
     @ ensures this.descricao == descricao && this.telefone == telefone;
