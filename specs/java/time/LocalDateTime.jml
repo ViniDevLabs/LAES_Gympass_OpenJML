@@ -5,9 +5,10 @@ package java.time;
 public final class LocalDateTime implements java.time.temporal.Temporal,
     java.time.temporal.TemporalAdjuster,
     java.time.chrono.ChronoLocalDateTime<LocalDate>, java.io.Serializable {
+  //@ public static model \datagroup estadoRelogio;
 
   /*@ public normal_behavior
-    @ assignable \everything;
+    @ assignable estadoRelogio;
     @ ensures \result != null;
     @*/
   public static LocalDateTime now();
