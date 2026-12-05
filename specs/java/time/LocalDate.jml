@@ -6,6 +6,12 @@ public final class LocalDate implements java.time.temporal.Temporal,
     java.time.temporal.TemporalAdjuster, java.time.chrono.ChronoLocalDate, java.io.Serializable {
 
   /*@ public normal_behavior
+    @ assignable LocalDateTime.estadoRelogio;
+    @ ensures \result != null;
+    @*/
+  public static LocalDate now();
+
+  /*@ public normal_behavior
     @ ensures \result != null;
     @ ensures \result.toLocalDate().equals(this);
     @*/

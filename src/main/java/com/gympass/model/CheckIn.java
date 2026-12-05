@@ -23,6 +23,7 @@ public class CheckIn {
 
   /*@ public normal_behavior
     @ requires usuarioId != null && academiaId != null;
+    @ assignable UUID.estadoAleatorio, LocalDateTime.estadoRelogio;
     @ ensures id != null && criadoEm != null;
     @ ensures this.usuarioId == usuarioId && this.academiaId == academiaId;
     @ ensures validadoEm == null;
@@ -39,6 +40,7 @@ public class CheckIn {
 
   /*@ public normal_behavior
     @ requires usuarioId != null && academiaId != null;
+    @ assignable UUID.estadoAleatorio, LocalDateTime.estadoRelogio;
     @ ensures id != null && criadoEm != null;
     @ ensures this.usuarioId == usuarioId && this.academiaId == academiaId;
     @ ensures this.validadoEm == validadoEm;
@@ -107,7 +109,7 @@ public class CheckIn {
   /*@ public normal_behavior
     @ ensures \result == academiaId;
     @*/
-  //@ pure
+  //@ spec_pure
   public String getAcademiaId() {
     return academiaId;
   }
