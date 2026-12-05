@@ -1,0 +1,29 @@
+package java.util;
+
+// Especificação externa baseada na API Java:
+// https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ArrayList.html
+public class ArrayList<E> extends AbstractList<E>
+    implements List<E>, RandomAccess, Cloneable, java.io.Serializable {
+
+  /*@ public normal_behavior
+    @ ensures size() == 0;
+    @ ensures containsNull;
+    @*/
+  //@ pure
+  public ArrayList();
+
+  public /*@ strictly_pure helper @*/ int size();
+
+  public /*@ spec_pure @*/ E get(int index);
+
+  /*@ also public normal_behavior
+    @ requires 0 <= index && index < size();
+    @ assignable values;
+    @ ensures \result == \old(values[index]);
+    @ ensures values == \old(values).put(index, elemento);
+    @ ensures size() == \old(size());
+    @ ensures (\forall int k; 0 <= k < size();
+    @     get(k) == (k == index ? elemento : \old(get(k))));
+    @*/
+  public /*@ nullable @*/ E set(int index, /*@ nullable @*/ E elemento);
+}

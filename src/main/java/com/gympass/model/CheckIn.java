@@ -72,7 +72,7 @@ public class CheckIn {
   /*@ public normal_behavior
     @ ensures \result == id;
     @*/
-  //@ pure
+  //@ spec_pure
   public String getId() {
     return id;
   }
@@ -80,7 +80,7 @@ public class CheckIn {
   /*@ public normal_behavior
     @ ensures \result == criadoEm;
     @*/
-  //@ pure
+  //@ spec_pure
   public LocalDateTime getCriadoEm() {
     return criadoEm;
   }
@@ -99,7 +99,7 @@ public class CheckIn {
   /*@ public normal_behavior
     @ ensures \result == usuarioId;
     @*/
-  //@ pure
+  //@ spec_pure
   public String getUsuarioId() {
     return usuarioId;
   }

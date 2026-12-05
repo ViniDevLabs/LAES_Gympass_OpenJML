@@ -1,0 +1,14 @@
+package java.util;
+
+// Especificação externa baseada na API Java:
+// https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collections.html
+public class Collections {
+
+  /*@ public normal_behavior
+    @ requires list != null;
+    @ ensures \result != null;
+    @ ensures \result.values == list.values;
+    @*/
+  //@ pure
+  public static <T> List<T> unmodifiableList(List<? extends T> list);
+}

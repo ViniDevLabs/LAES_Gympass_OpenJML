@@ -7,15 +7,46 @@ import java.util.Optional;
 import com.gympass.model.CheckIn;
 
 public interface CheckInsRepository {
+  //@ public instance model int quantidade;
+  //@ public invariant quantidade >= 0;
+
+  /*@ public normal_behavior
+    @ ensures \result.isPresent() ==> \result.get().getId().equals(id);
+    @*/
+  //@ pure
   Optional<CheckIn> findById(String id);
 
+  /*@ public normal_behavior
+    @ ensures \result.isPresent() ==> \result.get().getUsuarioId().equals(userId)
+    @     && \result.get().getCriadoEm().toLocalDate().equals(date);
+    @*/
+  //@ pure
   Optional<CheckIn> findByUserIdOnDate(String userId, LocalDate date);
 
+  /*@ public normal_behavior
+    @ ensures \result.size() <= quantidade;
+    @*/
+  //@ pure
   List<CheckIn> findManyByUserId(String userId);
 
+  /*@ public normal_behavior
+    @ ensures 0 <= \result && \result <= quantidade;
+    @*/
+  //@ pure
   int countByUserId(String userId);
 
+  /*@ public normal_behavior
+    @ requires quantidade < Integer.MAX_VALUE;
+    @ assignable quantidade;
+    @ ensures quantidade == \old(quantidade) + 1;
+    @ ensures \result == checkIn;
+    @*/
   CheckIn create(CheckIn checkIn);
 
+  /*@ public normal_behavior
+    @ assignable quantidade;
+    @ ensures quantidade == \old(quantidade);
+    @ ensures \result == checkIn;
+    @*/
   CheckIn save(CheckIn checkIn);
 }
