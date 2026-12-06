@@ -18,6 +18,10 @@ import com.gympass.usecases.ValidarCheckInUseCase;
 import com.gympass.usecases.factories.UseCaseFactory;
 
 public class Main {
+    // Fora da verificação: script de demonstração com E/S de console (System.out),
+    // catch (Exception) genérico, method references em forEach (sem suporte no ESC)
+    // e objetos-placeholder (new Usuario(), new Academia()).
+    //@ skipesc
     public static void main(String[] args) {
         CadastrarUseCase cadastrarUseCase = UseCaseFactory.makeCadastrarUseCase();
         AutenticarUseCase autenticarUseCase = UseCaseFactory.makeAutenticarUseCase();
