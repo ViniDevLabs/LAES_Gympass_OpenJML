@@ -23,13 +23,21 @@ public class ValidarCheckInUseCase {
 
   /*@ public behavior
     @ requires checkInId != null;
+    @ requires checkInsRepository.findById(checkInId).isPresent();
     @ ensures \result != null && \result.getId().equals(checkInId);
     @ ensures \result.validadoEm != null;
     @ ensures checkInsRepository.quantidade == \old(checkInsRepository.quantidade);
-    @ signals_only ResourceNotFoundException, LateCheckInValidationException;
-    @ signals (ResourceNotFoundException e) e.getMessage().equals("Recurso não encontrado.");
+    @ signals_only LateCheckInValidationException;
     @ signals (LateCheckInValidationException e)
     @     e.getMessage().equals("O check-in apenas pode ser validado até 20 minutos depois de ser criado.");
+    @ also
+    @ public exceptional_behavior
+    @ requires checkInId != null;
+    @ requires !checkInsRepository.findById(checkInId).isPresent();
+    @ assignable \nothing;
+    @ signals_only ResourceNotFoundException;
+    @ signals (ResourceNotFoundException e)
+    @     e.getMessage() != null && e.getMessage().equals("Recurso não encontrado.");
     @*/
   public CheckIn execute(String checkInId)
       throws ResourceNotFoundException, LateCheckInValidationException {
@@ -57,13 +65,21 @@ public class ValidarCheckInUseCase {
 
   /*@ public behavior
     @ requires checkInId != null && data != null;
+    @ requires checkInsRepository.findById(checkInId).isPresent();
     @ ensures \result != null && \result.getId().equals(checkInId);
     @ ensures \result.validadoEm == data;
     @ ensures checkInsRepository.quantidade == \old(checkInsRepository.quantidade);
-    @ signals_only ResourceNotFoundException, LateCheckInValidationException;
-    @ signals (ResourceNotFoundException e) e.getMessage().equals("Recurso não encontrado.");
+    @ signals_only LateCheckInValidationException;
     @ signals (LateCheckInValidationException e)
     @     e.getMessage().equals("O check-in apenas pode ser validado até 20 minutos depois de ser criado.");
+    @ also
+    @ public exceptional_behavior
+    @ requires checkInId != null && data != null;
+    @ requires !checkInsRepository.findById(checkInId).isPresent();
+    @ assignable \nothing;
+    @ signals_only ResourceNotFoundException;
+    @ signals (ResourceNotFoundException e)
+    @     e.getMessage() != null && e.getMessage().equals("Recurso não encontrado.");
     @*/
   public CheckIn execute(String checkInId, LocalDateTime data)
       throws ResourceNotFoundException, LateCheckInValidationException {
