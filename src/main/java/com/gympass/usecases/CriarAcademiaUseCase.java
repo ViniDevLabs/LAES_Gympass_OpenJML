@@ -21,7 +21,7 @@ public class CriarAcademiaUseCase {
     @ requires -90 <= academiaLatitude && academiaLatitude <= 90;
     @ requires -180 <= academiaLongitude && academiaLongitude <= 180;
     @ requires academiasRepository.quantidade < Integer.MAX_VALUE;
-    @ assignable academiasRepository.quantidade, java.util.UUID.estadoAleatorio;
+    @ assignable academiasRepository.conteudo, java.util.UUID.estadoAleatorio;
     @ ensures academiasRepository.quantidade == \old(academiasRepository.quantidade) + 1;
     @ ensures \result != null && \result.getId() != null;
     @ ensures \result.getNome() == nome;

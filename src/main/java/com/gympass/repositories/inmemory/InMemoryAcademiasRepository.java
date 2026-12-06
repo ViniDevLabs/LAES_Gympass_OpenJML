@@ -11,10 +11,10 @@ import com.gympass.utils.CoordenadasUtil;
 
 public class InMemoryAcademiasRepository implements AcademiasRepository {
   private /*@ spec_public @*/ final List<Academia> academias;
-  //@ in quantidade;
-  //@ maps academias.values \into quantidade;
+  //@ in conteudo;
+  //@ maps academias.values \into conteudo;
 
-  //@ public represents quantidade = academias.size();
+  //@ public invariant quantidade == academias.size();
 
   //@ public invariant (\forall int k; 0 <= k < academias.size(); academias.get(k) != null);
 
@@ -32,6 +32,7 @@ public class InMemoryAcademiasRepository implements AcademiasRepository {
   //@ pure
   public InMemoryAcademiasRepository() {
     this.academias = new ArrayList<>();
+    //@ set quantidade = 0;
   }
 
   /*@ also private normal_behavior
@@ -110,6 +111,7 @@ public class InMemoryAcademiasRepository implements AcademiasRepository {
   @Override
   public Academia create(Academia academia) {
     academias.add(academia);
+    //@ set quantidade = quantidade + 1;
     return academia;
   }
 }

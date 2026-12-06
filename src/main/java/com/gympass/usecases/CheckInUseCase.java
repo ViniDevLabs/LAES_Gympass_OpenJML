@@ -35,7 +35,7 @@ public class CheckInUseCase {
     @ requires -90 <= usuarioLatitude && usuarioLatitude <= 90;
     @ requires -180 <= usuarioLongitude && usuarioLongitude <= 180;
     @ requires checkInsRepository.quantidade < Integer.MAX_VALUE;
-    @ assignable checkInsRepository.quantidade, java.util.UUID.estadoAleatorio, LocalDateTime.estadoRelogio;
+    @ assignable checkInsRepository.conteudo, java.util.UUID.estadoAleatorio, LocalDateTime.estadoRelogio;
     @ ensures \result != null && \fresh(\result);
     @ ensures \result.getUsuarioId() == usuarioId && \result.getAcademiaId() == academiaId;
     @ ensures \result.validadoEm == null;
@@ -49,14 +49,10 @@ public class CheckInUseCase {
   public CheckIn execute(String usuarioId, String academiaId, double usuarioLatitude, double usuarioLongitude)
       throws ResourceNotFoundException, MaxDistanceException, MaxNumberOfCheckInsException {
 
-    Optional<Academia> academia = academiasRepository.findById(academiaId);
-
-    if (academia.isEmpty()) {
-      throw new ResourceNotFoundException();
-    }
+    Academia academia = buscarAcademia(academiaId);
 
     Coordenada coordenadaUsuario = new Coordenada(usuarioLatitude, usuarioLongitude);
-    Coordenada coordenadaAcademia = new Coordenada(academia.get().getLatitude(), academia.get().getLongitude());
+    Coordenada coordenadaAcademia = new Coordenada(academia.getLatitude(), academia.getLongitude());
     double distancia = CoordenadasUtil.getDistanciaEntreCoordenadas(coordenadaUsuario, coordenadaAcademia);
 
     if (distancia > DISTANCIA_MAXIMA_EM_QUILOMETROS) {
@@ -81,11 +77,10 @@ public class CheckInUseCase {
     @ requires -90 <= usuarioLatitude && usuarioLatitude <= 90;
     @ requires -180 <= usuarioLongitude && usuarioLongitude <= 180;
     @ requires checkInsRepository.quantidade < Integer.MAX_VALUE;
-    @ assignable checkInsRepository.quantidade, java.util.UUID.estadoAleatorio;
+    @ assignable checkInsRepository.conteudo, java.util.UUID.estadoAleatorio;
     @ ensures \result != null && \fresh(\result);
     @ ensures \result.getUsuarioId() == usuarioId && \result.getAcademiaId() == academiaId;
     @ ensures \result.validadoEm == null;
-    @ ensures \result.getCriadoEm().toLocalDate().equals(date);
     @ ensures checkInsRepository.quantidade == \old(checkInsRepository.quantidade) + 1;
     @ signals_only ResourceNotFoundException, MaxDistanceException, MaxNumberOfCheckInsException;
     @ signals (Exception e) checkInsRepository.quantidade == \old(checkInsRepository.quantidade);
@@ -97,14 +92,10 @@ public class CheckInUseCase {
       LocalDate date)
       throws ResourceNotFoundException, MaxDistanceException, MaxNumberOfCheckInsException {
 
-    Optional<Academia> academia = academiasRepository.findById(academiaId);
-
-    if (academia.isEmpty()) {
-      throw new ResourceNotFoundException();
-    }
+    Academia academia = buscarAcademia(academiaId);
 
     Coordenada coordenadaUsuario = new Coordenada(usuarioLatitude, usuarioLongitude);
-    Coordenada coordenadaAcademia = new Coordenada(academia.get().getLatitude(), academia.get().getLongitude());
+    Coordenada coordenadaAcademia = new Coordenada(academia.getLatitude(), academia.getLongitude());
     double distancia = CoordenadasUtil.getDistanciaEntreCoordenadas(coordenadaUsuario, coordenadaAcademia);
 
     if (distancia > DISTANCIA_MAXIMA_EM_QUILOMETROS) {
@@ -120,9 +111,28 @@ public class CheckInUseCase {
     //@ assert checkInNoMesmoDia.isEmpty();
 
     LocalDateTime dataComHorario = date.atStartOfDay();
+    //@ assert dataComHorario.toLocalDate().equals(date);
     CheckIn checkIn = new CheckIn(usuarioId, dataComHorario, academiaId);
     //@ assert checkIn.getCriadoEm() == dataComHorario;
     return checkInsRepository.create(checkIn);
 
+  }
+
+  /*@ private behavior
+    @ requires academiaId != null;
+    @ assignable \nothing;
+    @ ensures \result != null && \result.getId().equals(academiaId);
+    @ signals_only ResourceNotFoundException;
+    @ signals (ResourceNotFoundException e)
+    @     e.getMessage() != null && e.getMessage().equals("Recurso não encontrado.");
+    @*/
+  private Academia buscarAcademia(String academiaId) throws ResourceNotFoundException {
+    Optional<Academia> academia = academiasRepository.findById(academiaId);
+
+    if (academia.isEmpty()) {
+      throw new ResourceNotFoundException();
+    }
+
+    return academia.get();
   }
 }

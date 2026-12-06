@@ -11,10 +11,10 @@ import com.gympass.repositories.CheckInsRepository;
 
 public class InMemoryCheckInsRepository implements CheckInsRepository {
   private /*@ spec_public @*/ final ArrayList<CheckIn> checkIns;
-  //@ in quantidade;
-  //@ maps checkIns.objectState \into quantidade;
+  //@ in conteudo;
+  //@ maps checkIns.objectState \into conteudo;
 
-  //@ public represents quantidade = checkIns.size();
+  //@ public invariant quantidade == checkIns.size();
   //@ public invariant (\forall int k; 0 <= k < checkIns.size(); checkIns.values[k] != null);
   //@ public initially quantidade == 0;
   //@ public constraint \old(checkIns.size()) <= checkIns.size();
@@ -24,6 +24,7 @@ public class InMemoryCheckInsRepository implements CheckInsRepository {
   //@ pure
   public InMemoryCheckInsRepository() {
     this.checkIns = new ArrayList<>();
+    //@ set quantidade = 0;
   }
 
   /*@ also private normal_behavior
@@ -116,6 +117,7 @@ public class InMemoryCheckInsRepository implements CheckInsRepository {
   @Override
   public CheckIn create(CheckIn checkIn) {
     this.checkIns.add(checkIn);
+    //@ set quantidade = quantidade + 1;
     return checkIn;
   }
 

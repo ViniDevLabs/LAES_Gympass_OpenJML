@@ -7,13 +7,14 @@ import java.util.Optional;
 import com.gympass.model.CheckIn;
 
 public interface CheckInsRepository {
-  //@ public instance model int quantidade;
+  //@ public model instance \datagroup conteudo;
+  //@ public instance ghost int quantidade; in conteudo;
   //@ public invariant quantidade >= 0;
 
   /*@ public normal_behavior
     @ ensures \result.isPresent() ==> \result.get().getId().equals(id);
     @*/
-  //@ pure
+  //@ spec_pure
   Optional<CheckIn> findById(String id);
 
   /*@ public normal_behavior
@@ -37,14 +38,14 @@ public interface CheckInsRepository {
 
   /*@ public normal_behavior
     @ requires quantidade < Integer.MAX_VALUE;
-    @ assignable quantidade;
+    @ assignable conteudo;
     @ ensures quantidade == \old(quantidade) + 1;
     @ ensures \result == checkIn;
     @*/
   CheckIn create(CheckIn checkIn);
 
   /*@ public normal_behavior
-    @ assignable quantidade;
+    @ assignable conteudo;
     @ ensures quantidade == \old(quantidade);
     @ ensures \result == checkIn;
     @*/

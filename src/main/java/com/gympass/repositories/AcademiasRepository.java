@@ -7,7 +7,8 @@ import com.gympass.model.Academia;
 import com.gympass.utils.Coordenada;
 
 public interface AcademiasRepository {
-  //@ public instance model int quantidade;
+  //@ public model instance \datagroup conteudo;
+  //@ public instance ghost int quantidade; in conteudo;
 
   //@ public invariant quantidade >= 0;
 
@@ -31,7 +32,7 @@ public interface AcademiasRepository {
 
   /*@ public normal_behavior
     @ requires quantidade < Integer.MAX_VALUE;
-    @ assignable quantidade;
+    @ assignable conteudo;
     @ ensures quantidade == \old(quantidade) + 1;
     @ ensures \result == academia;
     @*/
