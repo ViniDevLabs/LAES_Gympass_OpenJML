@@ -15,7 +15,7 @@ public final class CoordenadasUtil {
     @ ensures \result >= 0;
     @*/
   //@ pure
-  //@ @org.jmlspecs.annotation.Options({"--prover=cvc5"})
+  //@ @org.jmlspecs.annotation.Options({"--prover=cvc5", "--timeout=60"})
   public static double getDistanciaEntreCoordenadas(Coordenada de, Coordenada para) {
     if (de.getLatitude() == para.getLatitude() && de.getLongitude() == para.getLongitude()) {
       return 0;
