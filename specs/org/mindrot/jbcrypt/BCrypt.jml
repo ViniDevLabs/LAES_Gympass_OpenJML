@@ -1,0 +1,29 @@
+package org.mindrot.jbcrypt;
+
+// Especificação externa baseada na documentação do jBCrypt 0.4:
+// https://www.mindrot.org/projects/jBCrypt/
+public class BCrypt {
+  // Estado abstrato do gerador aleatório usado no salt
+  //@ public static model \datagroup estadoAleatorio;
+
+  /*@ public normal_behavior
+    @ requires 4 <= log_rounds && log_rounds <= 30;
+    @ assignable estadoAleatorio;
+    @ ensures \result != null;
+    @*/
+  public static String gensalt(int log_rounds);
+
+  /*@ public normal_behavior
+    @ requires password != null && salt != null;
+    @ ensures \result != null;
+    @ ensures checkpw(password, \result);
+    @*/
+  //@ pure
+  public static String hashpw(String password, String salt);
+
+  /*@ public normal_behavior
+    @ requires plaintext != null && hashed != null;
+    @*/
+  //@ no_state
+  public static boolean checkpw(String plaintext, String hashed);
+}
