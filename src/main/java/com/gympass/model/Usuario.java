@@ -33,6 +33,7 @@ public class Usuario {
 
   /*@ public normal_behavior
     @ requires nome != null && email != null && senhaHash != null;
+    @ assignable UUID.estadoAleatorio, LocalDateTime.estadoRelogio;
     @ ensures id != null && criadoEm != null;
     @ ensures this.nome == nome && this.email == email;
     @ ensures this.senhaHash == senhaHash;
@@ -52,6 +53,7 @@ public class Usuario {
   /*@ public normal_behavior
     @ requires nome != null && email != null && senhaHash != null;
     @ requires funcao != null;
+    @ assignable UUID.estadoAleatorio, LocalDateTime.estadoRelogio;
     @ ensures id != null && criadoEm != null;
     @ ensures this.nome == nome && this.email == email;
     @ ensures this.senhaHash == senhaHash && this.funcao == funcao;
@@ -70,7 +72,7 @@ public class Usuario {
   /*@ public normal_behavior
     @ ensures \result == id;
     @*/
-  //@ pure
+  //@ spec_pure
   public /*@ nullable @*/ String getId() {
     return id;
   }
@@ -86,7 +88,7 @@ public class Usuario {
   /*@ public normal_behavior
     @ ensures \result == nome;
     @*/
-  //@ pure
+  //@ spec_pure
   public /*@ nullable @*/ String getNome() {
     return nome;
   }
@@ -94,7 +96,7 @@ public class Usuario {
   /*@ public normal_behavior
     @ ensures \result == email;
     @*/
-  //@ pure
+  //@ spec_pure
   public /*@ nullable @*/ String getEmail() {
     return email;
   }
@@ -111,7 +113,7 @@ public class Usuario {
   /*@ public normal_behavior
     @ ensures \result == senhaHash;
     @*/
-  //@ pure
+  //@ spec_pure
   public /*@ nullable @*/ String getSenhaHash() {
     return senhaHash;
   }
